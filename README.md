@@ -8,10 +8,11 @@ Updated automatically after each A-share trading day by [the daily workflow](.gi
 Note: σ and μ depend on which data source answered that day. akshare and yfinance adjust for dividends differently, so σ can differ by more than a percentage point between them (e.g. 35.8% vs 37.47%), well beyond its ~0.8% standard error. The *Data source* column says which one was used; compare rows from the same source.
 
 <!-- RESULTS:START -->
-**Latest trading day: 2026-12-08** · close 28.30 · [full log](reports/2026-12-08/log.txt)
+**Latest trading day: 2026-12-10** · close 30.00 · [full log](reports/2026-12-10/log.txt)
 
 | Date | Close | σ (annual) | μ (annual) | Excess kurtosis | 50ETF ATM IV | Hedge P&L / premium | Stock weight | 1-day VaR (hist.) | Data source |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10 | 30.00 | 35.83% | 17.67% | 2.60 | 13.1% | -6.8% | 23.1% | 1,636 | akshare/eastmoney |
 | 2026-12-08 | 28.30 | 37.51% | 17.66% | 2.62 | 13.5% | -6.0% | 22.1% | 1,598 | yfinance |
 | 2026-12-07 | 27.56 | 35.81% | 16.12% | 2.62 | 14.2% | -6.9% | 21.6% | 1,504 | akshare/eastmoney |
 | 2026-12-04 | 27.27 | 37.51% | 17.56% | 2.63 | 13.0% | -6.0% | 21.4% | 1,541 | yfinance |
@@ -28,7 +29,7 @@ Note: σ and μ depend on which data source answered that day. akshare and yfina
 | 2026-11-17 | 28.30 | 35.76% | 16.71% | 2.66 | 13.5% | -7.5% | 22.1% | 1,549 | akshare/eastmoney |
 | 2026-11-13 | 28.47 | 37.47% | 17.91% | 2.65 | 13.8% | -6.6% | 22.2% | 1,612 | yfinance |
 
-Showing the last 15 of 15 trading days. Full record: [reports/history.csv](reports/history.csv)
+Showing the last 16 of 16 trading days. Full record: [reports/history.csv](reports/history.csv)
 <!-- RESULTS:END -->
 
 ## Stage 1: Geometric Brownian Motion (`stage1_gbm.py`)
