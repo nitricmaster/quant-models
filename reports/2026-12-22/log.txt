@@ -1,0 +1,67 @@
+##### stage1_gbm.py
+[akshare failed: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；] trying yfinance ...
+[data source: yfinance, 1248 rows, last 2026-12-21]
+
+=== 600482: 2021-11-01 -> 2026-12-21 (1247 returns) ===
+sigma (annual) = 37.50%  ± 0.75%
+mu    (annual) = 18.41%  ± 16.52%   <- compare the two standard errors
+Ito correction sigma^2/2 = 7.03% per year (mean vs median growth)
+skew = 0.47, excess kurtosis = 2.60 (GBM: 0, 0)
+Jarque-Bera p-value = 4.84e-87  (normality rejected)
+lag-1 autocorr of squared returns = 0.19 (GBM: 0 -> vol clustering if > 0)
+days with |return| > 9.5% (price-limit hits): 11
+
+saved stage1_gbm_600482.png
+
+##### stage2_bsm_iv.py
+[A] analytic Greeks vs finite differences (call, S=100, K=105, T=3m)
+    delta  analytic   +0.43341   finite-diff   +0.43341   diff 4.8e-13
+    gamma  analytic   +0.02198   finite-diff   +0.02198   diff 1.9e-09
+    vega   analytic  +19.66856   finite-diff  +19.66856   diff 5.2e-06
+    theta  analytic  -14.50242   finite-diff  -14.50245   diff 2.4e-05
+    Black-Scholes PDE residual: 1.4e-15
+    implied-vol round trip: input 0.3580 -> recovered 0.3580
+[fetch failed for 2027-02-24: Length mismatch: Expected axis has 0 elements, new values have 5 elements]
+
+[C] implied vols for 50ETF
+    expiry 2027-01-27 (T = 36d): forward 2.8327, implied rate +0.22%, ATM IV 11.4%
+      IV at K/F=0.94: 13.6%   at K/F=1.13: 19.5%   -> BSM says these should all equal 11.4%
+      pricing every strike with the ATM vol misprices by up to 99% of market price
+
+saved stage2_bsm_iv_50ETF.png
+
+##### stage3_delta_hedge.py
+[data source: yfinance, 1248 rows, last 2026-12-21]
+
+=== 600482: short 60-day ATM call, daily delta hedge, r = 1.10% ===
+[A] GBM world: hedging-error std vs N has slope -0.48 (theory -0.50); daily hedging -> std = 11.2% of premium
+[B] 1128 overlapping windows on real history, hedge vol = trailing 60-day vol
+    P&L / premium: mean -5.8%, std 44.2%, 5% worst -95.0%, best 95% +50.1%
+    corr(P&L, sigma_hedge - sigma_realised) = 0.88; 1 vol point of gap = +2.7% of premium
+    perfect-foresight vol (hedge with realised): std 8.9% -> the rest of the risk is vol-forecast error
+[C] with A-share frictions: mean -6.5% (cost of frictions = 0.8% of premium), std 43.9%
+    note: overlapping windows are highly correlated; treat these as descriptive, not as t-stats
+
+saved stage3_delta_hedge_600482.png
+
+##### stage4_my_portfolio.py
+[data source: yfinance, 1248 rows, last 2026-12-21]
+
+=== Portfolio: 1000 shares x 29.63 = 29,630  +  fund 100,000  =  129,630 ===
+[A] stock weight 22.9%; portfolio vol = 8.6% (stock alone 37.5%)
+    1-day 99% VaR: normal 1,661   historical 1,671   (limit-down day: 2,963)
+    1-year total return, GBM      : 5% -8.2%   median +3.6%   95% +25.3%
+    1-year total return, bootstrap: 5% -8.1%   median +3.6%   95% +25.5%
+    fund-only benchmark: +1.11%
+[B] Merton weight at gamma = 3: 41%  (mu ± 1 s.e.: 2% to 80%)
+    your 23% is optimal if gamma = 5.4 (taking mu-hat at face value)
+    or, at gamma = 3, if you believe mu = 10.7%  (vs mu-hat = 18.4% ± 16.5%)
+[C] synthetic protective put on 1000 shares, 60-day horizon, 1128 historical windows
+    put premium a real option would cost: median 1,891 (6.4% of the stock position)
+                              worst       5%   median      95%
+    unhedged                  -6.9%    -3.6%    +0.6%    +9.9%
+    synthetic put             -3.7%    -2.3%    -0.7%    +7.8%
+    ideal listed put          -2.9%    -2.5%    -0.7%    +8.8%
+    replication error (synthetic - ideal): std 858; with fractional shares 840 -> lot-size effect
+
+saved stage4_my_portfolio_600482.png
