@@ -27,3 +27,4 @@ date,close,source,sigma,mu,excess_kurtosis,etf_atm_iv,hedge_pnl_mean,stock_weigh
 2026-12-28,28.74,akshare/eastmoney,35.75%,16.75%,2.61,11.0%,-6.5%,22.3%,"1,564"
 2026-12-29,28.73,akshare/eastmoney,35.74%,16.73%,2.61,10.5%,-6.5%,22.3%,"1,563"
 2026-12-30,30.39,akshare/eastmoney,35.80%,17.77%,2.59,10.8%,-6.5%,23.3%,"1,653"
+2026-12-31,31.18,yfinance,37.50%,18.90%,2.59,11.1%,-5.6%,23.8%,"1,757"
